@@ -1,0 +1,68 @@
+I need you to create an Adobe Illustrator ExtendScript (.jsx) automation script for professional print production.
+
+Goal:
+Create a script that exports every artboard in an Illustrator document as an individual PDF file.
+
+Requirements:
+
+1. The script must work in Adobe Illustrator CC (2020–2026).
+
+2. The export method must replicate:
+File → Save As → Adobe PDF → Use Artboards → High Quality Print
+
+Do NOT use:
+- Export for Screens
+- PNG/JPG export methods
+- Rasterization workflows
+
+The output PDFs must maintain the same quality as manually saving through:
+Save As → Adobe PDF → High Quality Print.
+
+3. For every artboard:
+- Export only that specific artboard.
+- Create a separate PDF file.
+- Use the artboard name as the PDF filename.
+- If an artboard has no name, automatically name it:
+  Artboard_01, Artboard_02, etc.
+- Remove illegal filename characters automatically.
+
+Example:
+Artboard names:
+"Logo Guidelines"
+"Business Card"
+"Packaging Front"
+
+Output:
+Logo Guidelines.pdf
+Business Card.pdf
+Packaging Front.pdf
+
+4. PDF settings:
+Use Adobe PDF preset:
+"High Quality Print"
+
+The script should:
+- Preserve vector artwork.
+- Keep text as vector.
+- Maintain CMYK colors.
+- Maintain embedded images.
+- Disable "Preserve Illustrator Editing Capabilities" to reduce file size.
+- Keep print-quality compression settings.
+- Allow bleed settings from the document.
+- Do not flatten transparency unnecessarily.
+
+5. Workflow:
+- Ask the user to choose an output folder.
+- Loop through all artboards.
+- Export each artboard separately.
+- Restore the original active artboard after completion.
+- Show a completion message with the number of exported PDFs.
+
+6. Code quality:
+- Write clean ExtendScript compatible with Illustrator.
+- Include comments explaining each section.
+- Add error handling.
+- Avoid using unsupported Illustrator APIs.
+- Make sure the script actually creates multiple PDF files, not only one.
+
+Before providing the final code, analyze Illustrator ExtendScript limitations and ensure the approach truly uses Adobe PDF Save As workflow rather than Export for Screens.
